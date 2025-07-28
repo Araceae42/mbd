@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package top.ssyo.mbd.grpc.v1;
+
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
+import "google/protobuf/timestamp.proto";
+
+option java_package = "top.ssyo.mbd.grpc.v1";
+option java_multiple_files = true;
+
+option go_package = "mbd/gateway/top/ssyo/mbd/grpc/v1;v1";
+
+message Order {
+  option (google.api.resource) = {
+    type: "mbd.ssyo.top/Order"
+    pattern: "users/{user}/orders/{order}",
+    pattern: "orders/{order}"
+  };
+
+  string name = 1;
+
+  string user = 2 [
+    (google.api.resource_reference) = {
+      type: "mbd.ssyo.top/User"
+    }
+  ];
+
+  string order_no = 3;
+
+  google.protobuf.Timestamp create_time = 4;
+  google.protobuf.Timestamp update_time = 5;
+}
+

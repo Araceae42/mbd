@@ -1,0 +1,13 @@
+grpc:
+  server:
+    port: 9090
+spring:
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/mbd?characterEncoding=UTF8&serverTimezone=Asia/Shanghai&allowMultiQueries=true&useSSL=false
+    username: ${MYSQL_USER_NAME:root}
+    password: ${MYSQL_PASS:root}
+
+# ID Encryption Key (IMPORTANT: Replace with a strong, securely managed key in production)
+id:
+  encryption:
+    key: ThisIsASecretKey

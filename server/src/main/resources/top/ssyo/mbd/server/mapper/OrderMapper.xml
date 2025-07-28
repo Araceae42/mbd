@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="top.ssyo.mbd.server.mapper.OrderMapper">
+    <resultMap id="BaseResultMap" type="top.ssyo.mbd.server.entity.Order">
+        <id column="id" property="id"/>
+        <id column="order_no" property="orderNo"/>
+        <id column="user_id" property="userId"/>
+        <id column="create_time" property="createTime"/>
+        <id column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="listOrdersByOrderId" resultMap="BaseResultMap">
+        SELECT id, order_no,user_id,create_time,update_time
+        FROM `order`
+        <where>
+            <if test="lastId != null">
+                AND id &lt; #{lastId}
+            </if>
+        </where>
+        ORDER BY id DESC
+        <if test="size != null">
+            LIMIT #{size}
+        </if>
+    </select>
+
+    <select id="listOrdersByUserIdAndOrderNo" resultMap="BaseResultMap">
+        SELECT id, order_no,user_id,create_time,update_time
+        FROM `order`
+        <where>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="lastOrderId != null">
+                AND id &lt; #{lastOrderId}
+            </if>
+        </where>
+        ORDER BY id DESC
+        <if test="size != null">
+            LIMIT #{size}
+        </if>
+    </select>
+</mapper>
